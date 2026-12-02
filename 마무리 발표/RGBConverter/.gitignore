@@ -1,0 +1,8 @@
+build/
+__pycache__/
+output-*.bmp
+results/
+/input.bmp
+*.obj
+*.lib
+*.exp

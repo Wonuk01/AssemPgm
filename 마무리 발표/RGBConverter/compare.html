@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MASM 이미지 변환기 · 결과 비교</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #202b2b; background: #f2f1eb; font: 16px/1.65 "Malgun Gothic", "Segoe UI", sans-serif; }
+  main { max-width: 1180px; margin: auto; padding: 52px 32px 40px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .18em; color: #407368; }
+  header { padding-bottom: 26px; border-bottom: 1px solid #cfd4cb; }
+  h1 { margin: 12px 0 10px; font-size: clamp(26px, 4vw, 42px); line-height: 1.35; letter-spacing: -.05em; }
+  header p { margin: 0; color: #626e69; }
+  .guide { margin: 20px 0 28px; padding: 14px 18px; border-left: 3px solid #407368; background: #e5ece5; font-size: 14px; }
+  code { font-family: Consolas, monospace; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  figure { margin: 0; padding: 14px; background: #fff; border: 1px solid #d8dcd3; border-radius: 8px; }
+  figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 4px 13px; }
+  figcaption strong { font-size: 16px; }
+  figcaption span { color: #6c7770; font-size: 12px; }
+  img { width: 100%; height: auto; display: block; border: 1px solid #e9eae5; }
+  figure p { margin: 12px 4px 2px; color: #58675f; font-size: 13px; }
+  footer { margin-top: 28px; color: #637167; font-size: 12px; }
+  @media (max-width: 680px) { main { padding: 28px 16px; } .grid { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <header>
+    <div class="eyebrow">MASM / FINAL PROJECT</div>
+    <h1>원본 한 장, 세 가지 이미지 변환.</h1>
+    <p>흑백 · 색 반전 · 좌우 반전을 원본과 비교해 보세요.</p>
+  </header>
+  <div class="guide"><strong>선택한 이미지의 세 가지 변환이 완료되었습니다.</strong> 원본과 각 결과를 비교해 보세요.<br>다른 사진은 <code>start-demo.cmd</code>를 다시 실행하거나 사진을 <code>ImageConverter.exe</code> 위에 끌어 놓으세요. 결과는 실행마다 새 폴더에 저장됩니다.</div>
+  <section class="grid" aria-label="원본과 변환 결과">
+    <figure><figcaption><strong>01 / 원본</strong><span>original.bmp</span></figcaption><img src="original.bmp" alt="변환 전 원본 BMP"><p>선택한 사진을 표시용 BMP로 읽은 결과입니다. 입력 파일은 보존합니다.</p></figure>
+    <figure><figcaption><strong>02 / 흑백 · 회색조</strong><span>gray.bmp</span></figcaption><img src="gray.bmp" alt="흑백으로 변환한 BMP"><p>R·G·B의 정수 평균을 세 채널에 똑같이 저장합니다.</p></figure>
+    <figure><figcaption><strong>03 / 색 반전</strong><span>negative.bmp</span></figcaption><img src="negative.bmp" alt="색을 반전한 BMP"><p>각 색상 채널을 255에서 뺀 값으로 바꿉니다.</p></figure>
+    <figure><figcaption><strong>04 / 좌우 반전</strong><span>mirror.bmp</span></figcaption><img src="mirror.bmp" alt="좌우를 거울처럼 반전한 BMP"><p>한 행의 왼쪽과 오른쪽 픽셀을 서로 교환합니다.</p></figure>
+  </section>
+  <footer>Windows GDI+로 사진을 읽고, 흑백·색 반전·좌우 반전 계산은 MASM 코드로 수행합니다. 이 화면은 저장된 결과를 표시하며 외부 서버나 인터넷을 사용하지 않습니다.</footer>
+</main>
+</html>
+

@@ -1,0 +1,13 @@
+# Generated output; keep the submitted executable and example images.
+RGBConverter/results/
+RGBConverter/build/
+**/__pycache__/
+.vs/
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.zip
+Thumbs.db
+Desktop.ini
